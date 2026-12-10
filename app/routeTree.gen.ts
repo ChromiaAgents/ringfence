@@ -10,8 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as LiveRouteImport } from './routes/live'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProofRouteImport } from './routes/proof'
 import { Route as StatsRouteImport } from './routes/stats'
 import { Route as WalletsRouteImport } from './routes/wallets'
@@ -47,6 +49,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -55,6 +62,11 @@ const DashboardRoute = DashboardRouteImport.update({
 const LiveRoute = LiveRouteImport.update({
   id: '/live',
   path: '/live',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProofRoute = ProofRouteImport.update({
@@ -205,8 +217,10 @@ const ApiLaunchIdTxRoute = ApiLaunchIdTxRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/live': typeof LiveRoute
+  '/privacy': typeof PrivacyRoute
   '/proof': typeof ProofRoute
   '/stats': typeof StatsRoute
   '/wallets': typeof WalletsRoute
@@ -239,8 +253,10 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/live': typeof LiveRoute
+  '/privacy': typeof PrivacyRoute
   '/proof': typeof ProofRoute
   '/stats': typeof StatsRoute
   '/wallets': typeof WalletsRoute
@@ -274,8 +290,10 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/live': typeof LiveRoute
+  '/privacy': typeof PrivacyRoute
   '/proof': typeof ProofRoute
   '/stats': typeof StatsRoute
   '/wallets': typeof WalletsRoute
@@ -310,8 +328,10 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/contact'
     | '/dashboard'
     | '/live'
+    | '/privacy'
     | '/proof'
     | '/stats'
     | '/wallets'
@@ -344,8 +364,10 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/contact'
     | '/dashboard'
     | '/live'
+    | '/privacy'
     | '/proof'
     | '/stats'
     | '/wallets'
@@ -378,8 +400,10 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/contact'
     | '/dashboard'
     | '/live'
+    | '/privacy'
     | '/proof'
     | '/stats'
     | '/wallets'
@@ -413,8 +437,10 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContactRoute: typeof ContactRoute
   DashboardRoute: typeof DashboardRoute
   LiveRoute: typeof LiveRoute
+  PrivacyRoute: typeof PrivacyRoute
   ProofRoute: typeof ProofRoute
   StatsRoute: typeof StatsRoute
   WalletsRoute: typeof WalletsRoute
@@ -453,6 +479,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
@@ -465,6 +498,13 @@ declare module '@tanstack/react-router' {
       path: '/live'
       fullPath: '/live'
       preLoaderRoute: typeof LiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/proof': {
@@ -689,8 +729,10 @@ const ApiLaunchIdRouteWithChildren = ApiLaunchIdRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContactRoute: ContactRoute,
   DashboardRoute: DashboardRoute,
   LiveRoute: LiveRoute,
+  PrivacyRoute: PrivacyRoute,
   ProofRoute: ProofRoute,
   StatsRoute: StatsRoute,
   WalletsRoute: WalletsRoute,
